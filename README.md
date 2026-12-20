@@ -2,7 +2,7 @@
 
 **Vilka platser behöver faktiskt ett nytt foto?** WikiComplete ska hjälpa dig att svara på det under en promenad. Välj en plats på kartan, jämför med bilder på Wikimedia Commons och dokumentera det du ser.
 
-**Status** · Planering och testdata. Mobilappen är under planering. Ingen installation eller inloggning behövs för att titta på testunderlaget.
+**Status** · 0.1.0 är en första testversion, inte färdigverifierad på fysiska telefoner. [Öppna WikiComplete på GitHub Pages](https://salgo60.github.io/WikiComplete/) (när publiceringen har lyckats). Ingen inloggning krävs.
 
 [Roadmap](https://github.com/salgo60/WikiComplete/issues/1) · [Karta över tre stopp i Visby](examples/visby.geojson) · [Mobiltestet](https://github.com/salgo60/WikiComplete/issues/7) · [Rapportera ett fälttest](https://github.com/salgo60/WikiComplete/issues/new?template=falttest.yml)
 
@@ -22,14 +22,39 @@ I [Bildexpressens sparade Visbyutsnitt](https://github.com/salgo60/LD4LinkedData
 
 ## Vill du bidra?
 
-- **Fälttestare** · Följ [protokollet för två mobiler](https://github.com/salgo60/WikiComplete/issues/7) när det finns en testversion. Dela inga privata GPS-spår eller bilder med känslig platsinformation.
+- **Fälttestare** · Följ [protokollet för två mobiler](https://github.com/salgo60/WikiComplete/issues/7) med testversionen 0.1. Dela inga privata GPS-spår eller bilder med känslig platsinformation.
 - **Utvecklare** · Börja med [mobilappen](https://github.com/salgo60/WikiComplete/issues/2) eller [formatet för WC-001](https://github.com/salgo60/WikiComplete/issues/3). Se [exempelfrågan](quests/WC-001.json).
 - **Lokalkännare** · [Föreslå ett uppdrag](https://github.com/salgo60/WikiComplete/issues/new?template=uppdrag.yml). Vilken fråga kan en person på plats besvara? Vad måste granskas efteråt?
 
 ## Teknik och data
 
-Vi planerar en installerbar webbapp (PWA) med TypeScript, React och MapLibre. Wikidata ger objekt och bildstatus, OpenStreetMap ger geometri och Commons ger bildförslag. Bildexpressen används för fortsatt granskning vid datorn. Första versionen ska fungera utan konto och utan skrivningar till externa tjänster.
+0.1 är implementerad som en installerbar webbapp (PWA) med TypeScript, React och MapLibre. Wikidata ger objekt och bildstatus, OpenStreetMap ger geometri och Commons ger bildförslag. Bildexpressen används för fortsatt granskning vid datorn. Första versionen fungerar utan konto och gör inga skrivningar till externa tjänster. Internet krävs; offlinepaket är planerat för 0.3.
 
 Testpunkterna kommer från Wikidata (CC0) via Bildexpressen 2.7.0 den 20 december 2026. Ledavstånd har beräknats med [Gotlandsleden, relation 166847](https://www.openstreetmap.org/relation/166847) via Waymarked Trails, © [OpenStreetMaps bidragsgivare, ODbL](https://www.openstreetmap.org/copyright). Aktuell bildstatus kan skilja sig från testfilen.
 
 [Ursprungsdiskussion](https://github.com/salgo60/LD4LinkedDataNeedsLinkedPeople/issues/6) · [StreetComplete](https://github.com/streetcomplete/StreetComplete) · [Bildexpressen](https://github.com/salgo60/LD4LinkedDataNeedsLinkedPeople/issues/1)
+
+
+## Kör lokalt
+
+```sh
+npm ci
+npm test
+npm run dev
+npm run build
+npm run preview
+```
+
+Bygget publiceras via GitHub Actions till Pages när testerna passerar. Se [Actions](https://github.com/salgo60/WikiComplete/actions).
+
+### Testa 0.1
+
+1. Öppna sparat Visbyexempel och lägg till de tre stoppen i ordning. Välj Dela rundan och öppna länken i en ny webbläsarprofil.
+2. Vänd ordningen, testa en trasig länk och kontrollera att rundan behålls.
+3. Välj en punkt och sök bildkandidater på Commons inom vald radie eller efter namn. Kontrollera filbeskrivningen och spara ett svar lokalt.
+4. Prova Stockholm och SAT med sökning kring kartans mitt. Live-sökningen är en cirkel (max 100 kandidater), inte en sökning längs en vandringsled.
+5. Prova nekad platsåtkomst. Manuell kartvy och lista fungerar fortfarande.
+
+GPS sparas inte; avstånd till dig räknas lokalt. Delningslänken innehåller enbart formatversion, uppdrags-id/version, ordnade Q-nummer, kartutsnitt, eventuellt led-id, radie och läge. När kartcentrum ligger vid aktuell GPS-position ersätts centrum med första stoppet. Platsobservationer lagras i webbläsaren separat från delningslänken. Externa tjänster kan begränsa eller neka sökningar.
+
+**Teststatus:** sex automatiska modelltester kontrollerar format, ordning, dataminimering, avstånd och testdata. Det fysiska mobiltestet i #7 återstår. Inga ändringar på Wikidata, OSM eller Commons.

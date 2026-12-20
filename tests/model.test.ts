@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {initialRound,encodeRound,decodeRound,moveStop,parseRound,SAMPLE,shareUrl,distance,QUEST} from '../src/model';
+import {readFileSync} from 'node:fs';
+test('exactly three fixture points and correct saved radius',()=>{assert.equal(SAMPLE.length,3);assert.deepEqual(SAMPLE.map(x=>x.qid),['Q10570878','Q30315936','Q30316085']);assert.equal(initialRound().radius,250);assert.equal(QUEST.radiusMeters,500)});
+test('share round retains order and explicit settings only',()=>{const r={...initialRound(),stops:SAMPLE.map(x=>x.qid),gps:[1,2],note:'private',review:{secret:'x'}};const decoded=decodeRound('#round='+encodeRound(r));assert.deepEqual(decoded.stops,r.stops);assert.equal(decoded.route,166847);assert.deepEqual(decoded.view,r.view);assert.equal('gps' in decoded,false);assert.equal('review' in decoded,false);assert.equal('note' in decoded,false);assert.ok(shareUrl(r,'https://example.org/#old').startsWith('https://example.org/#round='))});
+test('reversed and reordered rounds',()=>{const stops=SAMPLE.map(x=>x.qid);assert.deepEqual(moveStop(stops,0,1),[stops[1],stops[0],stops[2]]);assert.deepEqual(moveStop(stops,0,-1),stops);assert.deepEqual(decodeRound(encodeRound({...initialRound(),stops:[...stops].reverse()})).stops,[...stops].reverse())});
+test('reject invalid and unknown data',()=>{for(const bad of [{v:2},{stops:['Q1','Q1']},{stops:['javascript:bad']},{view:{lng:200,lat:0,zoom:15}},{radius:500},{qv:2}])assert.throws(()=>parseRound(JSON.stringify({...initialRound(),...bad})));assert.throws(()=>decodeRound('#round=broken'))});
+test('fixture mirror equals repository fixture',()=>{assert.deepEqual(JSON.parse(readFileSync('src/visby.json','utf8')),JSON.parse(readFileSync('examples/visby.geojson','utf8')))});
+test('distance is in meters',()=>{assert.equal(distance(SAMPLE[0],SAMPLE[0]),0);assert.ok(distance(SAMPLE[0],SAMPLE[1])>50)});

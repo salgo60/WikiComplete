@@ -1,0 +1,72 @@
+{
+  "type": "FeatureCollection",
+  "name": "Tores Visby · WC-001",
+  "source": "Wikidata CC0 via Bildexpressen 2.7.0",
+  "snapshotDate": "2026-12-20",
+  "quest": "WC-001",
+  "questVersion": 1,
+  "route": "https://www.openstreetmap.org/relation/166847",
+  "distanceToRouteMaxMeters": 250,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "Q10570878",
+      "properties": {
+        "order": 1,
+        "name": "Ljungbergska huset",
+        "qid": "Q10570878",
+        "wikidata": "https://www.wikidata.org/wiki/Q10570878",
+        "hadP18AtSnapshot": false,
+        "marker-symbol": "1",
+        "marker-color": "#bf3826"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.294,
+          57.6391
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Q30315936",
+      "properties": {
+        "order": 2,
+        "name": "Kv Gråbrodern 9",
+        "qid": "Q30315936",
+        "wikidata": "https://www.wikidata.org/wiki/Q30315936",
+        "hadP18AtSnapshot": false,
+        "marker-symbol": "2",
+        "marker-color": "#bf3826"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.29466,
+          57.63867
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Q30316085",
+      "properties": {
+        "order": 3,
+        "name": "Kvarteret Källaren 3",
+        "qid": "Q30316085",
+        "wikidata": "https://www.wikidata.org/wiki/Q30316085",
+        "hadP18AtSnapshot": false,
+        "marker-symbol": "3",
+        "marker-color": "#bf3826"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.29437,
+          57.64073
+        ]
+      }
+    }
+  ]
+}
