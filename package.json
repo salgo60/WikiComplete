@@ -1,6 +1,6 @@
 {
   "name": "wikicomplete",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,11 +10,13 @@
     "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
+    "leaflet": "1.9.4",
     "maplibre-gl": "5.24.2",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
   "devDependencies": {
+    "@types/leaflet": "1.9.18",
     "@types/node": "22.15.34",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",

@@ -1,6 +1,6 @@
 import quest from '../quests/WC-001.json';
 import snapshot from './visby.json';
-export const VERSION='0.1.0';
+export const VERSION='0.1.1';
 export type View={lng:number;lat:number;zoom:number};
 export type Point={qid:string;name:string;lng:number;lat:number;status:'missing'|'present'|'unknown';image?:string;source:'snapshot'|'live';date:string};
 export type Round={v:1;quest:'WC-001';qv:1;stops:string[];view:View;route:number|null;radius:number;mode:'snapshot'|'live'};

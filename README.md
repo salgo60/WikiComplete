@@ -2,7 +2,7 @@
 
 **Vilka platser behöver faktiskt ett nytt foto?** WikiComplete ska hjälpa dig att svara på det under en promenad. Välj en plats på kartan, jämför med bilder på Wikimedia Commons och dokumentera det du ser.
 
-**Status** · 0.1.0 är en första testversion, inte färdigverifierad på fysiska telefoner. [Öppna WikiComplete på GitHub Pages](https://salgo60.github.io/WikiComplete/) (när publiceringen har lyckats). Ingen inloggning krävs.
+**Status** · 0.1.1 är en första testversion, inte färdigverifierad på fysiska telefoner. [Öppna WikiComplete på GitHub Pages](https://salgo60.github.io/WikiComplete/) (när publiceringen har lyckats). Ingen inloggning krävs.
 
 [Roadmap](https://github.com/salgo60/WikiComplete/issues/1) · [Karta över tre stopp i Visby](examples/visby.geojson) · [Mobiltestet](https://github.com/salgo60/WikiComplete/issues/7) · [Rapportera ett fälttest](https://github.com/salgo60/WikiComplete/issues/new?template=falttest.yml)
 
@@ -28,7 +28,7 @@ I [Bildexpressens sparade Visbyutsnitt](https://github.com/salgo60/LD4LinkedData
 
 ## Teknik och data
 
-0.1 är implementerad som en installerbar webbapp (PWA) med TypeScript, React och MapLibre. Wikidata ger objekt och bildstatus, OpenStreetMap ger geometri och Commons ger bildförslag. Bildexpressen används för fortsatt granskning vid datorn. Första versionen fungerar utan konto och gör inga skrivningar till externa tjänster. Internet krävs; offlinepaket är planerat för 0.3.
+0.1 är implementerad som en installerbar webbapp (PWA) med TypeScript, React och MapLibre. Om WebGL saknas används Leaflet som reservkarta. Wikidata ger objekt och bildstatus, OpenStreetMap ger geometri och Commons ger bildförslag. Bildexpressen används för fortsatt granskning vid datorn. Första versionen fungerar utan konto och gör inga skrivningar till externa tjänster. Internet krävs; offlinepaket är planerat för 0.3.
 
 Testpunkterna kommer från Wikidata (CC0) via Bildexpressen 2.7.0 den 20 december 2026. Ledavstånd har beräknats med [Gotlandsleden, relation 166847](https://www.openstreetmap.org/relation/166847) via Waymarked Trails, © [OpenStreetMaps bidragsgivare, ODbL](https://www.openstreetmap.org/copyright). Aktuell bildstatus kan skilja sig från testfilen.
 
@@ -57,4 +57,4 @@ Bygget publiceras via GitHub Actions till Pages när testerna passerar. Se [Acti
 
 GPS sparas inte; avstånd till dig räknas lokalt. Delningslänken innehåller enbart formatversion, uppdrags-id/version, ordnade Q-nummer, kartutsnitt, eventuellt led-id, radie och läge. När kartcentrum ligger vid aktuell GPS-position ersätts centrum med första stoppet. Platsobservationer lagras i webbläsaren separat från delningslänken. Externa tjänster kan begränsa eller neka sökningar.
 
-**Teststatus:** sex automatiska modelltester kontrollerar format, ordning, dataminimering, avstånd och testdata. Det fysiska mobiltestet i #7 återstår. Inga ändringar på Wikidata, OSM eller Commons.
+**Teststatus:** sex automatiska modelltester kontrollerar format, ordning, dataminimering, avstånd och testdata. Publicerad 0.1.0 provades i en molnwebbläsare: delning mellan flikar, omvänd ordning och riktig Commons-sökning med 20 bildförslag fungerade. WebGL saknades; 0.1.1 lägger till rasterreservkarta. Det fysiska mobiltestet i #7 återstår. Inga ändringar på Wikidata, OSM eller Commons.
