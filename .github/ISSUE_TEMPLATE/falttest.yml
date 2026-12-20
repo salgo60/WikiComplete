@@ -1,0 +1,31 @@
+name: Rapportera ett fälttest
+description: Dokumentera vad som fungerade och första avvikelsen.
+labels: ["help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: "Ärendet är offentligt. Ta bort privata koordinater, personuppgifter och nycklar."
+  - type: textarea
+    id: svar1
+    attributes:
+      label: "Vilken version, mobil, webbläsare och vilket operativsystem?"
+    validations:
+      required: true
+  - type: textarea
+    id: svar2
+    attributes:
+      label: "Vilka steg provade du? Ange gärna issue och offentliga Q-nummer."
+    validations:
+      required: true
+  - type: textarea
+    id: svar3
+    attributes:
+      label: "Vad förväntade du dig?"
+    validations:
+      required: true
+  - type: textarea
+    id: svar4
+    attributes:
+      label: "Vad hände? Hur många stopp stämde och var uppstod första felet?"
+    validations:
+      required: true
