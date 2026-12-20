@@ -1,0 +1,31 @@
+name: Föreslå ett fältuppdrag
+description: Beskriv en fråga som går att besvara på plats.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Ärendet är offentligt. Ta bort privata koordinater, personuppgifter och nycklar."
+  - type: textarea
+    id: svar1
+    attributes:
+      label: "Vilken fråga ska personen på plats få?"
+    validations:
+      required: true
+  - type: textarea
+    id: svar2
+    attributes:
+      label: "Var kan vi prova? Ange ett offentligt exempel med källänk."
+    validations:
+      required: true
+  - type: textarea
+    id: svar3
+    attributes:
+      label: "Vilka svar är möjliga? Ta med ett val för osäkerhet."
+    validations:
+      required: true
+  - type: textarea
+    id: svar4
+    attributes:
+      label: "Vad behöver granskas och hur avgör vi om uppdraget fungerar?"
+    validations:
+      required: true
