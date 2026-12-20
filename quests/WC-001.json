@@ -1,0 +1,11 @@
+{
+  "id": "WC-001",
+  "version": 1,
+  "source": "Wikidata",
+  "requiresProperty": "P625",
+  "missingProperty": "P18",
+  "radiusMeters": 500,
+  "question": "Kan du fotografera detta objekt?",
+  "destination": "Wikimedia Commons",
+  "reviewRequired": true
+}
