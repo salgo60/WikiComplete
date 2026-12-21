@@ -1,6 +1,6 @@
 import quest from '../quests/WC-001.json';
 import snapshot from './visby.json';
-export const VERSION='0.1.1';
+export const VERSION='0.1.2';
 export type View={lng:number;lat:number;zoom:number};
 export type Point={qid:string;name:string;lng:number;lat:number;status:'missing'|'present'|'unknown';image?:string;source:'snapshot'|'live';date:string};
 export type Round={v:1;quest:'WC-001';qv:1;stops:string[];view:View;route:number|null;radius:number;mode:'snapshot'|'live'};
@@ -24,5 +24,13 @@ export function decodeRound(hash:string):Round{return parseRound(decodeURICompon
 export function shareUrl(r:Round,base:string){return base.split('#')[0]+'#round='+encodeRound(r)}
 export function moveStop(a:string[],index:number,delta:number){const b=[...a],j=index+delta;if(index>=0&&j>=0&&index<b.length&&j<b.length){[b[index],b[j]]=[b[j],b[index]]}return b}
 export function distance(a:{lng:number;lat:number},b:{lng:number;lat:number}){const rad=Math.PI/180;const h=Math.sin((b.lat-a.lat)*rad/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin((b.lng-a.lng)*rad/2)**2;return 6371000*2*Math.asin(Math.min(1,Math.sqrt(h)))}
+// A field task is eligible only when Wikidata reports missing P18 and no local review exists.
+export function fieldTasks(points:Point[],reviews:Record<string,Review>,center:{lng:number;lat:number},onlyOpen=false):Point[]{
+ const eligible=(p:Point)=>p.status==='missing'&&!reviews[p.qid];
+ return points.filter(p=>!onlyOpen||eligible(p)).slice().sort((a,b)=>Number(eligible(b))-Number(eligible(a))||distance(center,a)-distance(center,b)||a.qid.localeCompare(b.qid));
+}
+export function searchCenter(v:View):View{
+ return {...v,lng:Number(v.lng.toFixed(3)),lat:Number(v.lat.toFixed(3))};
+}
 export function readLocal<T>(key:string,fallback:T):T{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
 export function saveLocal(key:string,data:unknown){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}}

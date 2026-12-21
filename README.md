@@ -2,7 +2,7 @@
 
 **Vilka platser behöver faktiskt ett nytt foto?** WikiComplete ska hjälpa dig att svara på det under en promenad. Välj en plats på kartan, jämför med bilder på Wikimedia Commons och dokumentera det du ser.
 
-**Status** · 0.1.1 är en första testversion, inte färdigverifierad på fysiska telefoner. [Öppna WikiComplete på GitHub Pages](https://salgo60.github.io/WikiComplete/) (när publiceringen har lyckats). Ingen inloggning krävs.
+**Status** · 0.1.2 är en första testversion, inte färdigverifierad på fysiska telefoner. [Öppna WikiComplete på GitHub Pages](https://salgo60.github.io/WikiComplete/) (när publiceringen har lyckats). Ingen inloggning krävs.
 
 [Roadmap](https://github.com/salgo60/WikiComplete/issues/1) · [Karta över tre stopp i Visby](examples/visby.geojson) · [Mobiltestet](https://github.com/salgo60/WikiComplete/issues/7) · [Rapportera ett fälttest](https://github.com/salgo60/WikiComplete/issues/new?template=falttest.yml)
 
@@ -47,14 +47,24 @@ npm run preview
 
 Bygget publiceras via GitHub Actions till Pages när testerna passerar. Se [Actions](https://github.com/salgo60/WikiComplete/actions).
 
+### Fälttest Stockholm · 0.1.2 (22 december 2026)
+
+1. Öppna [WikiComplete](https://salgo60.github.io/WikiComplete/) på telefonen. Kontrollera versionsnumret.
+2. Tryck **Nära mig – hitta uppdrag** och godkänn platsåtkomst om du vill. Sökningen startar direkt och visar ogranskade kandidater närmast din position först. Vid nekad platsåtkomst, välj Stockholm manuellt.
+3. Välj **Nästa uppdrag**, granska Wikidata och Commons. Notera motivet eller välj Osäker. Kontrollera att antalet kvar minskar.
+4. Välj **Nästa uppdrag** igen för ett nytt uppdrag. Testa omstart av webbläsaren: svar ska vara lokalbehållna.
+5. Exportera lokala svar som JSON och rapportera bara relevant fel i [mobiltestet #7](https://github.com/salgo60/WikiComplete/issues/7). Dela inte privata GPS-uppgifter.
+
+Sökningen skickar ett till tre decimaler avrundat kartcentrum till Wikidata. Exakt position används för lokala fågelvägsavstånd och lagras inte. Karttjänster ser vilka kartutsnitt de ombeds leverera. Appen gör inga externa ändringar.
+
 ### Testa 0.1
 
 1. Öppna sparat Visbyexempel och lägg till de tre stoppen i ordning. Välj Dela rundan och öppna länken i en ny webbläsarprofil.
 2. Vänd ordningen, testa en trasig länk och kontrollera att rundan behålls.
 3. Välj en punkt och sök bildkandidater på Commons inom vald radie eller efter namn. Kontrollera filbeskrivningen och spara ett svar lokalt.
-4. Prova Stockholm och SAT med sökning kring kartans mitt. Live-sökningen är en cirkel (max 100 kandidater), inte en sökning längs en vandringsled.
+4. Prova Stockholm och SAT med automatisk sökning kring valt kartutsnitt. Live-sökningen är en cirkel (max 100 kandidater), inte en sökning längs en vandringsled.
 5. Prova nekad platsåtkomst. Manuell kartvy och lista fungerar fortfarande.
 
 GPS sparas inte; avstånd till dig räknas lokalt. Delningslänken innehåller enbart formatversion, uppdrags-id/version, ordnade Q-nummer, kartutsnitt, eventuellt led-id, radie och läge. När kartcentrum ligger vid aktuell GPS-position ersätts centrum med första stoppet. Platsobservationer lagras i webbläsaren separat från delningslänken. Externa tjänster kan begränsa eller neka sökningar.
 
-**Teststatus:** sex automatiska modelltester kontrollerar format, ordning, dataminimering, avstånd och testdata. Publicerad 0.1.0 provades i en molnwebbläsare: delning mellan flikar, omvänd ordning och riktig Commons-sökning med 20 bildförslag fungerade. WebGL saknades; 0.1.1 lägger till rasterreservkarta. Det fysiska mobiltestet i #7 återstår. Inga ändringar på Wikidata, OSM eller Commons.
+**Teststatus:** tio automatiska modelltester kontrollerar format, ordning, dataminimering, avstånd, testdata och prioritering av öppna fotouppdrag. 0.1.2 kräver fortfarande mobilacceptanstest. Publicerad 0.1.0 provades i en molnwebbläsare: delning mellan flikar, omvänd ordning och riktig Commons-sökning med 20 bildförslag fungerade. WebGL saknades; 0.1.1 lägger till rasterreservkarta. Det fysiska mobiltestet i #7 återstår. Inga ändringar på Wikidata, OSM eller Commons.
